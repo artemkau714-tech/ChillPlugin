@@ -12,7 +12,7 @@ public enum WingSet {
     DEVIL_3("devil_3", "Адские", "Дьявольские", Material.BLAZE_POWDER, 1006, 100000, Particle.SOUL_FIRE_FLAME),
     BUTTERFLY_1("butterfly_1", "Лазурные", "Бабочки", Material.PRISMARINE_CRYSTALS, 1007, 25000, Particle.WATER_SPLASH),
     BUTTERFLY_2("butterfly_2", "Розовые", "Бабочки", Material.PINK_DYE, 1008, 50000, Particle.HEART),
-    BUTTERFLY_3("butterfly_3", "Радужные", "Бабочки", Material.AMETHYST_SHARD, 1009, 90000, Particle.SPELL_WITCH);
+    BUTTERFLY_3("butterfly_3", "Радужные", "Бабочки", Material.END_CRYSTAL, 1009, 90000, Particle.SPELL_WITCH);
 
     public final String id, name, category;
     public final Material icon;
