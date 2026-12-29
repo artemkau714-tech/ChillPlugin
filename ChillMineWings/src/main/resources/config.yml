@@ -1,0 +1,18 @@
+settings:
+  title: '&8✦ &bChillMine &fWings'
+  currency-symbol: '$'
+  flight-mode-default: 'GLIDE'
+  enable-particles: true
+  ground-safety-distance: 4.0
+  flight-speed: 0.65
+  resource-pack-prompt: true
+wings:
+  angel_1: {name: '&fНебесные', price: 25000, material: FEATHER, custom-model-data: 1001, particle: CLOUD}
+  angel_2: {name: '&6Золотые', price: 50000, material: GOLD_INGOT, custom-model-data: 1002, particle: END_ROD}
+  angel_3: {name: '&bСияние небес', price: 85000, material: NETHER_STAR, custom-model-data: 1003, particle: TOTEM}
+  devil_1: {name: '&cАлые', price: 30000, material: REDSTONE, custom-model-data: 1004, particle: FLAME}
+  devil_2: {name: '&8Пепельные', price: 60000, material: COAL, custom-model-data: 1005, particle: SMOKE_NORMAL}
+  devil_3: {name: '&4Адские', price: 100000, material: BLAZE_POWDER, custom-model-data: 1006, particle: SOUL_FIRE_FLAME}
+  butterfly_1: {name: '&bЛазурные', price: 25000, material: PRISMARINE_CRYSTALS, custom-model-data: 1007, particle: WATER_SPLASH}
+  butterfly_2: {name: '&dРозовые', price: 50000, material: PINK_DYE, custom-model-data: 1008, particle: HEART}
+  butterfly_3: {name: '&eРадужные', price: 90000, material: AMETHYST_SHARD, custom-model-data: 1009, particle: SPELL_WITCH}

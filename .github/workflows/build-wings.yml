@@ -1,0 +1,28 @@
+name: Build ChillMineWings
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '16'
+          cache: maven
+          cache-dependency-path: 'ChillMineWings/pom.xml'
+      - name: Build plugin
+        run: mvn -B -f ChillMineWings/pom.xml clean package
+      - name: Package resource pack
+        run: cd ChillMineWings && zip -qr ../ChillMineWings-resourcepack.zip resourcepack
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChillMineWings
+          path: ChillMineWings/target/ChillMineWings.jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChillMineWings-resourcepack
+          path: ChillMineWings-resourcepack.zip

@@ -1,0 +1,224 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/carved_pumpkin"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1001
+      },
+      "model": "chillmine:item/wings_1_idle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1101
+      },
+      "model": "chillmine:item/wings_1_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1201
+      },
+      "model": "chillmine:item/wings_1_jump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1301
+      },
+      "model": "chillmine:item/wings_1_glide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1002
+      },
+      "model": "chillmine:item/wings_2_idle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1102
+      },
+      "model": "chillmine:item/wings_2_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1202
+      },
+      "model": "chillmine:item/wings_2_jump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1302
+      },
+      "model": "chillmine:item/wings_2_glide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1003
+      },
+      "model": "chillmine:item/wings_3_idle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1103
+      },
+      "model": "chillmine:item/wings_3_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1203
+      },
+      "model": "chillmine:item/wings_3_jump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1303
+      },
+      "model": "chillmine:item/wings_3_glide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1004
+      },
+      "model": "chillmine:item/wings_4_idle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1104
+      },
+      "model": "chillmine:item/wings_4_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1204
+      },
+      "model": "chillmine:item/wings_4_jump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1304
+      },
+      "model": "chillmine:item/wings_4_glide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1005
+      },
+      "model": "chillmine:item/wings_5_idle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1105
+      },
+      "model": "chillmine:item/wings_5_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1205
+      },
+      "model": "chillmine:item/wings_5_jump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1305
+      },
+      "model": "chillmine:item/wings_5_glide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1006
+      },
+      "model": "chillmine:item/wings_6_idle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1106
+      },
+      "model": "chillmine:item/wings_6_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1206
+      },
+      "model": "chillmine:item/wings_6_jump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1306
+      },
+      "model": "chillmine:item/wings_6_glide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1007
+      },
+      "model": "chillmine:item/wings_7_idle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1107
+      },
+      "model": "chillmine:item/wings_7_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1207
+      },
+      "model": "chillmine:item/wings_7_jump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1307
+      },
+      "model": "chillmine:item/wings_7_glide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1008
+      },
+      "model": "chillmine:item/wings_8_idle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1108
+      },
+      "model": "chillmine:item/wings_8_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1208
+      },
+      "model": "chillmine:item/wings_8_jump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1308
+      },
+      "model": "chillmine:item/wings_8_glide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1009
+      },
+      "model": "chillmine:item/wings_9_idle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1109
+      },
+      "model": "chillmine:item/wings_9_walk"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1209
+      },
+      "model": "chillmine:item/wings_9_jump"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 1309
+      },
+      "model": "chillmine:item/wings_9_glide"
+    }
+  ]
+}
