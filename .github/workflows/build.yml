@@ -1,0 +1,36 @@
+
+name: Build ChillMineExchange
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '16'
+          cache: maven
+
+      - name: Extract project ZIP
+        run: |
+          unzip -q ChillMineExchange-source.zip -d extracted
+          cp extracted/pom.xml .
+          cp -r extracted/src .
+
+      - name: Build plugin
+        run: mvn clean package
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ChillMineExchange
+          path: target/ChillMineExchange.jar
