@@ -1,0 +1,15 @@
+name: ChillMineExchange
+version: 1.0.1
+main: ru.chillmine.exchange.ChillMineExchange
+api-version: '1.16'
+softdepend: [Vault, PlaceholderAPI]
+commands:
+  exchange:
+    description: Биржа ресурсов ChillMine
+    aliases: [ex]
+    usage: /exchange [admin|reload|setprice|notify|history]
+permissions:
+  exchange.admin:
+    default: op
+  exchange.reload:
+    default: op

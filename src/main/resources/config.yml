@@ -1,0 +1,5 @@
+# ChillMineExchange configuration
+# Resource prices are stored in data.yml.
+settings:
+  history-limit: 100
+  custom-model-data: 1
