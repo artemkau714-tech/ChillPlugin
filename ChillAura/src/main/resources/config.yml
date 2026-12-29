@@ -1,0 +1,17 @@
+settings:
+  update-period: 2
+  radius: 0.72
+  max-active: 35
+auras:
+  ice: {name: "&bЛедяная", price: 2500, particle: "SNOW_SHOVEL"}
+  inferno: {name: "&cИнферно", price: 3500, particle: "FLAME"}
+  ender: {name: "&5Эндер", price: 4000, particle: "PORTAL"}
+  divine: {name: "&6Божественная", price: 6000, particle: "END_ROD"}
+  nature: {name: "&aПрирода", price: 3000, particle: "VILLAGER_HAPPY"}
+  electric: {name: "&eЭлектрическая", price: 4500, particle: "CRIT"}
+  cosmos: {name: "&dКосмос", price: 7000, particle: "FIREWORKS_SPARK"}
+  dark_soul: {name: "&8Тёмная душа", price: 5500, particle: "SPELL_WITCH"}
+  rainbow: {name: "&dРадуга", price: 5000, particle: "REDSTONE"}
+  ocean: {name: "&9Океан", price: 3200, particle: "WATER_BUBBLE"}
+  sakura: {name: "&dСакура", price: 3800, particle: "FALLING_DUST"}
+  celestial: {name: "&fНебесная", price: 6500, particle: "CLOUD"}

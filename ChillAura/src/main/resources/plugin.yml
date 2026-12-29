@@ -1,0 +1,11 @@
+name: ChillAura
+version: 1.0.1
+main: ru.chillmine.chillaura.ChillAura
+api-version: 1.16
+softdepend: [Vault]
+commands:
+  aura:
+    description: Магазин аур ChillMine
+permissions:
+  chillaura.admin:
+    default: op
