@@ -1,0 +1,13 @@
+name: ChillMineWings
+version: 1.0.1
+main: ru.chillmine.wings.ChillMineWings
+api-version: 1.16
+softdepend: [Vault, Essentials]
+commands:
+  wings:
+    description: Открыть магазин крыльев
+    usage: /wings [mode|reload]
+permissions:
+  chillwings.admin:
+    description: Бесплатное получение любых крыльев и управление плагином
+    default: op
