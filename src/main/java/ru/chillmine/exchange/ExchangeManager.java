@@ -131,16 +131,11 @@ public class ExchangeManager implements Listener {
 
     @EventHandler public void onDrag(InventoryDragEvent event) {
         String title = event.getView().getTitle();
-        if (title.equals(ExchangeGUI.HISTORY)) {
-            event.setCancelled(true);
-            if (slot == 49) gui.main(player);
-            return;
-        }
-
         if (title.equals(ExchangeGUI.TRADE)) {
             for (int raw : event.getRawSlots()) if (raw != 22) { event.setCancelled(true); break; }
         } else if (title.equals(ExchangeGUI.MAIN) || title.equals(ExchangeGUI.RESOURCES) ||
-                title.equals(ExchangeGUI.SHARES) || title.equals(AdminGUI.TITLE) || title.equals(AdminGUI.EDIT)) {
+                title.equals(ExchangeGUI.SHARES) || title.equals(ExchangeGUI.HISTORY) ||
+                title.equals(AdminGUI.TITLE) || title.equals(AdminGUI.EDIT)) {
             event.setCancelled(true);
         }
     }
