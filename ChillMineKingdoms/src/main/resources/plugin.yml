@@ -1,0 +1,15 @@
+name: ChillMineKingdoms
+version: 0.1.0
+main: ru.chillmine.kingdoms.KingdomsPlugin
+api-version: '1.16'
+author: ChillMine
+description: Kingdom foundation and territory protection.
+commands:
+  kingdoms:
+    description: Main kingdoms menu and commands
+    usage: /kingdoms
+    aliases: [kingdom, k]
+permissions:
+  chillminekingdoms.admin:
+    description: Administrative commands
+    default: op

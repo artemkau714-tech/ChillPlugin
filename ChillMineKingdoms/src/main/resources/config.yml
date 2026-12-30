@@ -1,0 +1,4 @@
+kingdom-world: kingdoms
+max-kingdoms: 20
+initial-radius: 20
+border-update-ticks: 40
