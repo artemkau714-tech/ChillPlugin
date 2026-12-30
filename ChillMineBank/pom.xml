@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>ru.chillmine</groupId>
   <artifactId>ChillMineBank</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
   <properties>
     <maven.compiler.release>16</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -44,7 +44,7 @@
     </dependency>
   </dependencies>
   <build>
-    <finalName>ChillMineBank-0.2.0</finalName>
+    <finalName>ChillMineBank-0.3.0</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

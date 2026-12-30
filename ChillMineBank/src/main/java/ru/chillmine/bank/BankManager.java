@@ -52,11 +52,11 @@ final class BankManager {
     }
 
     void showBalances(Player player) {
-        player.sendMessage(plugin.prefix() + ChatColor.GREEN + "Vault: "
+        player.sendMessage(plugin.prefix() + ChatColor.GREEN + "Монеты: "
                 + ChatColor.GOLD + format(balance(player.getUniqueId(), Currency.VAULT))
                 + plugin.currencySymbol());
         if (hasPoints()) {
-            player.sendMessage(plugin.prefix() + ChatColor.GREEN + "PlayerPoints: "
+            player.sendMessage(plugin.prefix() + ChatColor.GREEN + "Рубли: "
                     + ChatColor.GOLD + format(balance(player.getUniqueId(), Currency.POINTS))
                     + " " + plugin.pointsSymbol());
         }
@@ -71,7 +71,7 @@ final class BankManager {
         }
         if (currency == Currency.POINTS
                 && nextBalance.compareTo(BigDecimal.valueOf(Integer.MAX_VALUE)) > 0) {
-            player.sendMessage(plugin.prefix() + ChatColor.RED + "Превышен лимит банковского баланса PlayerPoints.");
+            player.sendMessage(plugin.prefix() + ChatColor.RED + "Превышен лимит банковского баланса рублей.");
             return false;
         }
         if (currency == Currency.VAULT) {
@@ -92,7 +92,7 @@ final class BankManager {
         } else {
             int points = amount.intValueExact();
             if (!playerPoints.take(player.getUniqueId(), points)) {
-                player.sendMessage(plugin.prefix() + ChatColor.RED + "Не удалось списать PlayerPoints.");
+                player.sendMessage(plugin.prefix() + ChatColor.RED + "Не удалось списать рубли.");
                 return false;
             }
             BigDecimal previous = balance(player.getUniqueId(), currency);
@@ -100,7 +100,7 @@ final class BankManager {
             if (!save()) {
                 setBalance(player.getUniqueId(), currency, previous);
                 if (!playerPoints.give(player.getUniqueId(), points)) {
-                    reportPointsRollback(player, "возврата PlayerPoints после пополнения");
+                    reportPointsRollback(player, "возврата рублей после пополнения");
                 }
                 player.sendMessage(plugin.prefix() + ChatColor.RED + "Не удалось сохранить операцию; пополнение отменено.");
                 return false;
@@ -128,7 +128,7 @@ final class BankManager {
                 return false;
             }
         } else if (!playerPoints.give(player.getUniqueId(), amount.intValueExact())) {
-            player.sendMessage(plugin.prefix() + ChatColor.RED + "Не удалось выдать PlayerPoints.");
+            player.sendMessage(plugin.prefix() + ChatColor.RED + "Не удалось выдать рубли.");
             return false;
         }
 
@@ -139,7 +139,7 @@ final class BankManager {
                 EconomyResponse rollback = economy.withdrawPlayer(player, amount.doubleValue());
                 reportVaultRollback(player, rollback, "снятия");
             } else if (!playerPoints.take(player.getUniqueId(), amount.intValueExact())) {
-                reportPointsRollback(player, "возврата PlayerPoints после снятия");
+                reportPointsRollback(player, "возврата рублей после снятия");
             }
             player.sendMessage(plugin.prefix() + ChatColor.RED + "Не удалось сохранить операцию; снятие отменено.");
             return false;
@@ -216,7 +216,7 @@ final class BankManager {
     private void reportPointsRollback(Player player, String operation) {
         plugin.getLogger().severe("Failed " + operation + " for " + player.getUniqueId());
         player.sendMessage(plugin.prefix() + ChatColor.DARK_RED
-                + "ВНИМАНИЕ: возврат PlayerPoints не прошёл. Свяжись с администрацией.");
+                + "ВНИМАНИЕ: возврат рублей не прошёл. Свяжись с администрацией.");
     }
 
     private void load() {

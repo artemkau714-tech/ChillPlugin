@@ -1,31 +1,27 @@
-# ChillMineBank 0.2.0
+# ChillMineBank 0.3.0
 
-Bank accounts, a clickable bank GUI, and placeable ATMs for Purpur/Spigot 1.16.5 and Java 16.
+Банковские счета, GUI и размещаемые банкоматы для Purpur/Spigot 1.16.5 и Java 16.
 
-## Requirements
+## Зависимости
+- Vault и любой плагин экономики, предоставляющий Vault Economy — банковская валюта отображается игрокам как **Монеты**.
+- PlayerPoints — необязательная отдельная банковская валюта, отображается игрокам как **Рубли**.
 
-- Vault and an economy plugin that provides Vault Economy.
-- PlayerPoints is optional. Its separate bank account is shown when PlayerPoints is installed.
+Названия «Монеты» и «Рубли» меняют только отображение. Vault и PlayerPoints остаются отдельными системами и не объединяются.
 
-## Player commands
+## Команды игроков
+- `/bank` — открыть банк; ПКМ по установленному банкомату открывает то же меню.
+- `/bank balance` — показать балансы Монет и Рублей.
+- `/bank deposit <coins|rubles> <сумма>` — внести валюту в банк.
+- `/bank withdraw <coins|rubles> <сумма>` — снять валюту.
+- `/bank transfer <coins|rubles> <игрок> <сумма>` — перевод онлайн-игроку.
 
-- `/bank` — open the bank GUI; right-click a placed ATM for the same menu.
-- `/bank balance` — show Vault and PlayerPoints bank balances.
-- `/bank deposit <vault|points> <amount>` — deposit wallet currency to its bank account.
-- `/bank withdraw <vault|points> <amount>` — withdraw from that bank account to the wallet.
-- `/bank transfer <vault|points> <player> <amount>` — transfer bank funds to an online player.
+Для обратной совместимости принимаются старые обозначения `vault` и `points`. Монеты допускают два знака после запятой; Рубли — целые числа.
 
-Vault amounts support two decimal places. PlayerPoints amounts must be whole numbers. Transfers have no fee.
+## Команды администратора
+- `/bankadmin giveatm <игрок> [количество]` — выдать банкоматы.
+- `/bankadmin reload` — перезагрузить config.yml.
 
-## Admin commands
+Баланс хранится в `plugins/ChillMineBank/balances.yml`.
 
-- `/bankadmin giveatm <player> [amount]` — give marked ATM blocks to an online player.
-- `/bankadmin reload` — reload `config.yml`.
-
-ATM blocks use `ENDER_CHEST` by default and can be changed with `atm.material`. Only admins can break a placed ATM.
-
-Bank balances are stored in `plugins/ChillMineBank/balances.yml`. Existing Vault balances from ChillMineBank 0.1.0 are migrated on load.
-
-## Build
-
-Run `mvn clean package`; the plugin JAR is written to `target/ChillMineBank-0.2.0.jar`.
+## Сборка
+Выполнить `mvn clean package`. JAR появится в `target/ChillMineBank-0.3.0.jar`.

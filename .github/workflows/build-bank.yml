@@ -18,5 +18,5 @@ jobs:
         run: mvn -B -f ChillMineBank/pom.xml clean package
       - uses: actions/upload-artifact@v4
         with:
-          name: ChillMineBank-0.2.0
-          path: ChillMineBank/target/ChillMineBank-0.2.0.jar
+          name: ChillMineBank-0.3.0
+          path: ChillMineBank/target/ChillMineBank-0.3.0.jar

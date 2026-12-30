@@ -72,7 +72,7 @@ public final class ChillMineBank extends JavaPlugin implements CommandExecutor, 
                 .setExecutor(this);
         getServer().getPluginManager().registerEvents(this, this);
         getServer().getPluginManager().registerEvents(atms, this);
-        getLogger().info("ChillMineBank 0.2.0 enabled. PlayerPoints: " + bank.hasPoints());
+        getLogger().info("ChillMineBank 0.3.0 enabled. PlayerPoints: " + bank.hasPoints());
     }
 
     @Override
@@ -192,10 +192,17 @@ public final class ChillMineBank extends JavaPlugin implements CommandExecutor, 
     private BankManager.Currency parseCurrency(String input) {
         switch (input.toLowerCase(Locale.ROOT)) {
             case "vault":
+            case "coins":
+            case "coin":
+            case "монеты":
                 return BankManager.Currency.VAULT;
             case "points":
             case "playerpoints":
             case "pp":
+            case "rubles":
+            case "ruble":
+            case "рубли":
+            case "руб":
                 return BankManager.Currency.POINTS;
             default:
                 return null;
@@ -204,11 +211,11 @@ public final class ChillMineBank extends JavaPlugin implements CommandExecutor, 
 
     private boolean checkCurrency(Player player, BankManager.Currency currency) {
         if (currency == null) {
-            player.sendMessage(PREFIX + ChatColor.RED + "Укажи валюту: vault или points.");
+            player.sendMessage(PREFIX + ChatColor.RED + "Укажи валюту: coins или rubles.");
             return false;
         }
         if (currency == BankManager.Currency.POINTS && !bank.hasPoints()) {
-            player.sendMessage(PREFIX + ChatColor.RED + "PlayerPoints не установлен или отключён.");
+            player.sendMessage(PREFIX + ChatColor.RED + "Счёт рублей недоступен: PlayerPoints не установлен или отключён.");
             return false;
         }
         return true;
@@ -231,41 +238,47 @@ public final class ChillMineBank extends JavaPlugin implements CommandExecutor, 
 
     private String amountError(BankManager.Currency currency) {
         return currency == BankManager.Currency.POINTS
-                ? "Укажи целое положительное количество PlayerPoints."
-                : "Укажи положительную сумму Vault, максимум 2 знака после запятой.";
+                ? "Укажи целое положительное количество рублей."
+                : "Укажи положительную сумму монет, максимум 2 знака после запятой.";
     }
 
     private void sendUsage(Player player) {
         player.sendMessage(PREFIX + ChatColor.YELLOW + "Команды банка:");
         player.sendMessage(ChatColor.GRAY + "/bank — открыть меню");
         player.sendMessage(ChatColor.GRAY + "/bank balance");
-        player.sendMessage(ChatColor.GRAY + "/bank deposit <vault|points> <сумма>");
-        player.sendMessage(ChatColor.GRAY + "/bank withdraw <vault|points> <сумма>");
-        player.sendMessage(ChatColor.GRAY + "/bank transfer <vault|points> <игрок> <сумма>");
+        player.sendMessage(ChatColor.GRAY + "/bank deposit <coins|rubles> <сумма>");
+        player.sendMessage(ChatColor.GRAY + "/bank withdraw <coins|rubles> <сумма>");
+        player.sendMessage(ChatColor.GRAY + "/bank transfer <coins|rubles> <игрок> <сумма>");
     }
 
     private void openMenu(Player player) {
-        String title = color(getConfig().getString("settings.menu-title", "&8ChillMine Bank"));
+        String title = color(getConfig().getString("settings.menu-title", "&8&lCHILLMINE BANK"));
         Inventory inventory = Bukkit.createInventory(null, 54, title);
-        inventory.setItem(4, item(Material.GOLD_INGOT, "&6&lБАНКОВСКИЙ СЧЁТ",
-                "&7Vault: &e" + bank.format(bank.balance(player.getUniqueId(), BankManager.Currency.VAULT))
-                        + getConfig().getString("settings.currency-symbol", "$"),
-                bank.hasPoints() ? "&7PlayerPoints: &d"
-                        + bank.format(bank.balance(player.getUniqueId(), BankManager.Currency.POINTS))
-                        + " " + getConfig().getString("settings.points-symbol", "PP")
-                        : "&7PlayerPoints: &cне подключён"));
-
-        addCurrencyControls(player, inventory, BankManager.Currency.VAULT, 10, 11, 12, 14, 15, 16,
-                Material.EMERALD, "&aVAULT • Пополнить", "&eVAULT • Снять", "&bПеревод Vault");
-        if (bank.hasPoints()) {
-            addCurrencyControls(player, inventory, BankManager.Currency.POINTS, 28, 29, 30, 32, 33, 34,
-                    Material.PRISMARINE_CRYSTALS, "&dPLAYERPOINTS • Пополнить",
-                    "&5PLAYERPOINTS • Снять", "&bПеревод PlayerPoints");
-        } else {
-            inventory.setItem(28, item(Material.BARRIER, "&cPlayerPoints недоступен",
-                    "&7Установи PlayerPoints, чтобы включить этот счёт."));
+        ItemStack filler = item(Material.BLACK_STAINED_GLASS_PANE, " ");
+        for (int slot = 0; slot < 54; slot++) {
+            if (slot < 9 || slot >= 45 || slot % 9 == 0 || slot % 9 == 8) inventory.setItem(slot, filler);
         }
-        inventory.setItem(49, item(Material.BARRIER, "&cЗакрыть"));
+        inventory.setItem(4, item(Material.GOLD_BLOCK, "&6&lCHILLMINE BANK",
+                "&8━━━━━━━━━━━━━━━━━━━━",
+                "&7Твои банковские счета:",
+                "&6Монеты: &e" + bank.format(bank.balance(player.getUniqueId(), BankManager.Currency.VAULT))
+                        + getConfig().getString("settings.currency-symbol", " ⛃"),
+                bank.hasPoints() ? "&dРубли: &f"
+                        + bank.format(bank.balance(player.getUniqueId(), BankManager.Currency.POINTS))
+                        + " " + getConfig().getString("settings.points-symbol", "₽")
+                        : "&cРубли: PlayerPoints не подключён",
+                "&8━━━━━━━━━━━━━━━━━━━━"));
+
+        addCurrencyControls(player, inventory, BankManager.Currency.VAULT, 11, 19, 20, 21, 22, 23,
+                Material.GOLD_INGOT, "&6Монеты • Внести", "&eМонеты • Снять", "&6Перевод монет");
+        if (bank.hasPoints()) {
+            addCurrencyControls(player, inventory, BankManager.Currency.POINTS, 15, 28, 29, 30, 31, 32,
+                    Material.EMERALD, "&dРубли • Внести", "&5Рубли • Снять", "&dПеревод рублей");
+        } else {
+            inventory.setItem(29, item(Material.BARRIER, "&cРубли недоступны",
+                    "&7Для этой валюты нужен PlayerPoints."));
+        }
+        inventory.setItem(49, item(Material.REDSTONE, "&cЗакрыть меню", "&7Вернуться в игру"));
         player.openInventory(inventory);
     }
 
@@ -274,10 +287,10 @@ public final class ChillMineBank extends JavaPlugin implements CommandExecutor, 
                                      int withdrawSlotOne, int withdrawSlotTwo, int transferSlot,
                                      Material depositIcon, String depositTitle, String withdrawTitle,
                                      String transferTitle) {
-        String name = currency == BankManager.Currency.VAULT ? "Vault" : "PlayerPoints";
+        String name = currency == BankManager.Currency.VAULT ? "Монеты" : "Рубли";
         String symbol = currency == BankManager.Currency.VAULT
-                ? getConfig().getString("settings.currency-symbol", "$")
-                : " " + getConfig().getString("settings.points-symbol", "PP");
+                ? getConfig().getString("settings.currency-symbol", " ⛃")
+                : " " + getConfig().getString("settings.points-symbol", "₽");
         inventory.setItem(headerSlot, item(currency == BankManager.Currency.VAULT
                         ? Material.GOLD_INGOT : Material.PRISMARINE_CRYSTALS,
                 "&e&l" + name,
@@ -348,7 +361,7 @@ public final class ChillMineBank extends JavaPlugin implements CommandExecutor, 
             player.closeInventory();
             player.sendMessage(PREFIX + ChatColor.YELLOW
                     + "Введи в чат: <игрок> <сумма> для перевода "
-                    + transferCurrency.name().toLowerCase(Locale.ROOT) + ". Для отмены введи cancel.");
+                    + (transferCurrency == BankManager.Currency.VAULT ? "монет" : "рублей") + ". Для отмены введи cancel.");
             return;
         }
         if (parts.length != 3 || currency == null || !checkCurrency(player, currency)) return;

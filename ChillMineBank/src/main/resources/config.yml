@@ -1,7 +1,7 @@
 settings:
-  currency-symbol: '$'
-  points-symbol: 'PP'
-  menu-title: '&8ChillMine Bank'
+  currency-symbol: ' ⛃'
+  points-symbol: '₽'
+  menu-title: '&8&lCHILLMINE BANK'
   vault-buttons: [100, 1000]
   points-buttons: [10, 100]
 atm:
