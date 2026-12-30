@@ -1,0 +1,5 @@
+settings:
+  currency-symbol: '$'
+  menu-title: '&8ChillMine Bank'
+  deposit-buttons: [100, 1000]
+  withdraw-buttons: [100, 1000]
