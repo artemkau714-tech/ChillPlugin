@@ -142,7 +142,7 @@ public final class ChillMineAI extends JavaPlugin implements Listener {
         }
         cats.put(owner.getUniqueId(), kitten.getUniqueId());
         following.put(owner.getUniqueId(), true);
-        mining.put(owner.getUniqueId(), getConfig().getBoolean("mining.enabled-by-default", true));
+        mining.putIfAbsent(owner.getUniqueId(), getConfig().getBoolean("mining.enabled-by-default", true));
         respawnAt.remove(owner.getUniqueId());
         saveData();
         world.spawnParticle(Particle.VILLAGER_HAPPY, at.clone().add(0, .5, 0), 10, .35, .3, .35, .02);
@@ -312,8 +312,12 @@ public final class ChillMineAI extends JavaPlugin implements Listener {
 
             BlockBreakEvent assistEvent = new BlockBreakEvent(candidate, owner);
             Bukkit.getPluginManager().callEvent(assistEvent);
-            if (assistEvent.isCancelled()) continue;
-            if (!candidate.breakNaturally(tool)) continue;
+            if (assistEvent.isCancelled() || candidate.getType() != ore) continue;
+            if (assistEvent.isDropItems()) {
+                if (!candidate.breakNaturally(tool)) continue;
+            } else {
+                candidate.setType(Material.AIR);
+            }
             broken++;
             damagePickaxe(owner, tool);
             int experience = assistEvent.getExpToDrop() > 0
