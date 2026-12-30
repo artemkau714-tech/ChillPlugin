@@ -1,0 +1,445 @@
+settings:
+  title: '&8&lCHILLMINE &7» &fУникальные предметы'
+  rows: 6
+  prefix: '&b&lChillSuperShop &8» &7'
+  no-vault: '&cVault или экономический плагин не найден.'
+  insufficient: '&cНедостаточно средств! Нужно: &e%price%'
+  bought: '&aПокупка успешна: &f%item%'
+  cooldown-message: '&cПредмет перезаряжается ещё %seconds% сек.'
+categories:
+  talismans:
+    name: '&dТалисманы'
+    material: TOTEM_OF_UNDYING
+    slot: 20
+  pvp_orbs:
+    name: '&cPvP-шары'
+    material: MAGMA_CREAM
+    slot: 22
+  raiding:
+    name: '&6Гриферские предметы'
+    material: TNT
+    slot: 24
+  gear:
+    name: '&bОружие и броня'
+    material: DIAMOND_SWORD
+    slot: 30
+  base:
+    name: '&aУлучшения базы'
+    material: FURNACE
+    slot: 32
+  consumables:
+    name: '&eРасходники'
+    material: EXPERIENCE_BOTTLE
+    slot: 34
+items:
+  trap:
+    category: raiding
+    name: '&cТрапка'
+    material: IRON_BARS
+    price: 25000
+    lore:
+    - '&7Создаёт временную клетку вокруг цели.'
+    - '&eПКМ: использовать'
+    ability: trap
+    cooldown: 45
+  plast:
+    category: raiding
+    name: '&6Пласт'
+    material: OBSIDIAN
+    price: 18000
+    lore:
+    - '&7Создаёт временную площадку.'
+    - '&eПКМ: использовать'
+    ability: platform
+    cooldown: 60
+  disorientation:
+    category: raiding
+    name: '&5Дезориентация'
+    material: ENDER_EYE
+    price: 22000
+    lore:
+    - '&7Накладывает помехи на ближайших противников.'
+    - '&eПКМ: использовать'
+    ability: disorientation
+    cooldown: 50
+  visible_powder:
+    category: raiding
+    name: '&fЯвная пыль'
+    material: GLOWSTONE_DUST
+    price: 15000
+    lore:
+    - '&7Подсвечивает ближайших игроков.'
+    - '&eПКМ: использовать'
+    ability: reveal
+    cooldown: 40
+  flame_tornado:
+    category: raiding
+    name: '&cОгненный смерч'
+    material: BLAZE_POWDER
+    price: 30000
+    lore:
+    - '&7Поджигает ближайших противников.'
+    - '&eПКМ: использовать'
+    ability: flame
+    cooldown: 60
+  talisman_fugu:
+    category: talismans
+    name: '&c&l[★] &6Талисман Фугу'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+6 Урон'
+    - '&c-2 Максимальное здоровье'
+    - '&c-4 Твёрдость брони'
+    - '&c-4 Броня'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|+6|OFF_HAND
+    - HEALTH_BOOST|-2|OFF_HAND
+    - ARMOR_TOUGHNESS|-4|OFF_HAND
+    - ARMOR|-4|OFF_HAND
+  talisman_egida:
+    category: talismans
+    name: '&c&l[★] &6Талисман Эгида'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+2 Броня'
+    - '&5+2 Твёрдость брони'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ARMOR|2|OFF_HAND
+    - ARMOR_TOUGHNESS|2|OFF_HAND
+  talisman_kraita:
+    category: talismans
+    name: '&c&l[★] &6Талисман Крайта'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+4 Урон'
+    - '&5+3 Броня'
+    - '&5+3 Твёрдость брони'
+    - '&c-35% Скорость атаки'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|4|OFF_HAND
+    - ARMOR|3|OFF_HAND
+    - ARMOR_TOUGHNESS|3|OFF_HAND
+    - ATTACK_SPEED|-0.035|OFF_HAND
+  talisman_lekara:
+    category: talismans
+    name: '&c&l[★] &6Талисман Лекаря'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5-5 урон'
+    - '&5+6 максимальное здоровье'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - HEALTH_BOOST|6|OFF_HAND
+    - ATTACK_DAMAGE|-5|OFF_HAND
+  talisman_manesa:
+    category: talismans
+    name: '&c&l[★] &6Талисман Манеса'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+50% Скорость атаки'
+    - '&c-3 Урон'
+    - '&c-40% Скорость ходьбы'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_SPEED|0.05|OFF_HAND
+    - ATTACK_DAMAGE|-3|OFF_HAND
+    - MOVEMENT_SPEED|-0.04|OFF_HAND
+  talisman_kobra:
+    category: talismans
+    name: '&c&l[★] &6Талисман Кобры'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+5 Урон'
+    - '&c-6 Максимальное здоровье'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|5|OFF_HAND
+    - HEALTH_BOOST|-6|OFF_HAND
+  talisman_dionisa:
+    category: talismans
+    name: '&c&l[★] &cТалисман Диониса'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+2 Урон'
+    - '&5+15% Скорость атаки'
+    - '&5+10% Скорость ходьбы'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|2|OFF_HAND
+    - ATTACK_SPEED|0.015|OFF_HAND
+    - MOVEMENT_SPEED|0.010|OFF_HAND
+  talisman_gefesta:
+    category: talismans
+    name: '&c&l[★] &cТалисман Гефеста'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+3 Урон'
+    - '&5+2 Максимальное здоровье'
+    - '&5+20% Скорость атаки'
+    - '&5-50% Скорость ходьбы'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|3|OFF_HAND
+    - HEALTH_BOOST|2|OFF_HAND
+    - ATTACK_SPEED|0.02|OFF_HAND
+    - MOVEMENT_SPEED|-0.05|OFF_HAND
+  talisman_hayberka:
+    category: talismans
+    name: '&c&l[★] &cТалисман Хауберка'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+6 Урон'
+    - '&c-10% Скорость атаки'
+    - '&c-20% Скорость ходьбы'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|6|OFF_HAND
+    - ATTACK_SPEED|-0.01|OFF_HAND
+    - MOVEMENT_SPEED|-0.02|OFF_HAND
+  talisman_krush:
+    category: talismans
+    name: '&4&l[★] #fb0000&lТ#fb0700&lа#fb0e00&lл#fb1500&lи#fc1c00&lс#fc2300&lм#fc2a00&lа#fc3100&lн
+      #fc3800&lК#fc3f00&lр#fc4600&lу#fc4d00&lш#fd5400&lи#fd5b00&lт#fd6200&lе#fd6900&lл#fd7000&lя'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+4 Урон'
+    - '&5+2 Максимальное здоровье'
+    - '&5+4 Броня'
+    - '&5+3 Твёрдость брони'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|4|OFF_HAND
+    - HEALTH_BOOST|2|OFF_HAND
+    - ARMOR|4|OFF_HAND
+    - ARMOR_TOUGHNESS|3|OFF_HAND
+  talisman_iaso:
+    category: talismans
+    name: '&c&l[★] &6Сфера Иасо'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+2 Твердость брони'
+    - '&5+2 Броня'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ARMOR|2|OFF_HAND
+    - ARMOR_TOUGHNESS|2|OFF_HAND
+  talisman_skifa:
+    category: talismans
+    name: '&c&l[★] &6Сфера Скифа'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+10% Скорость атаки'
+    - '&5+2 Броня'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_SPEED|0.01|OFF_HAND
+    - ARMOR|2|OFF_HAND
+  talisman_abanti:
+    category: talismans
+    name: '&c&l[★] &cСфера Абанты'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+2 Максимальное здоровье'
+    - '&5+10% Скорость ходьбы'
+    - '&5+10% Скорость атаки'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - HEALTH_BOOST|2|OFF_HAND
+    - ATTACK_SPEED|0.01|OFF_HAND
+    - MOVEMENT_SPEED|0.01|OFF_HAND
+  talisman_filona:
+    category: talismans
+    name: '&c&l[★] &6Сфера Филона'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+20% Скорость атаки'
+    - '&5+2 Максимальное здоровье'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - HEALTH_BOOST|2|OFF_HAND
+    - ATTACK_SPEED|0.02|OFF_HAND
+  talisman_sorana:
+    category: talismans
+    name: '&c&l[★] &cСфера Сорана'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+3 Урон'
+    - '&5+4 Максимальное здоровье'
+    - '&c-5 Броня'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|3|OFF_HAND
+    - HEALTH_BOOST|4|OFF_HAND
+    - ARMOR|-5|OFF_HAND
+  talisman_epiona:
+    category: talismans
+    name: '&c&l[★] &6Сфера Эпиона'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+3 Урон'
+    - '&c-2 Максимальное здоровье'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - HEALTH_BOOST|-2|OFF_HAND
+    - ATTACK_DAMAGE|3|OFF_HAND
+  talisman_afina:
+    category: talismans
+    name: '&c&l[★] &cСфера Афина'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+15% Скорость ходьбы'
+    - '&5+15% Скорость атаки'
+    - '&5+3 Урон'
+    - '&c-2 Максимальное здоровье'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - MOVEMENT_SPEED|0.015|OFF_HAND
+    - ATTACK_SPEED|0.015|OFF_HAND
+    - ATTACK_DAMAGE|3|OFF_HAND
+    - HEALTH_BOOST|-2|OFF_HAND
+  talisman_panakea:
+    category: talismans
+    name: '&c&l[★] &cСфера Панакея'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+4 Урон'
+    - '&c-4 Максимальное здоровье'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|4|OFF_HAND
+    - HEALTH_BOOST|-4|OFF_HAND
+  talisman_arhonta:
+    category: talismans
+    name: '&c&l[★] &cСфера Архонта'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+4 Урон'
+    - '&5+10% Скорость ходьбы'
+    - '&c-3 Броня'
+    - '&c-3 Твердость брони'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ARMOR|-3|OFF_HAND
+    - ARMOR_TOUGHNESS|-3|OFF_HAND
+    - MOVEMENT_SPEED|0.010|OFF_HAND
+    - ATTACK_DAMAGE|4|OFF_HAND
+  talisman_haresa:
+    category: talismans
+    name: '&4&l[★] &6Сфера Хареса'
+    material: PLAYER_HEAD
+    price: 25000
+    lore:
+    - '&5+4 Урон'
+    - '&5+4 Максимальное здоровье'
+    - '&c-15% Скорость ходьбы'
+    - '&c-15% Скорость атаки'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - HEALTH_BOOST|4|OFF_HAND
+    - ATTACK_DAMAGE|4|OFF_HAND
+    - MOVEMENT_SPEED|-0.015|OFF_HAND
+    - ATTACK_SPEED|-0.015|OFF_HAND
+  talisman_graundw:
+    category: talismans
+    name: '&c&l[★] &6Талисман Пионера'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&c-19 Максимального здоровья'
+    - '&c-10 Брони'
+    - '&c-10 Твёрдость брони'
+    - '&c-99% Скорость ходьбы'
+    - '&c-99% Скорость атаки'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ARMOR|-10|OFF_HAND
+    - ARMOR_TOUGHNESS|-10|OFF_HAND
+    - HEALTH_BOOST|-19|OFF_HAND
+    - MOVEMENT_SPEED|-0.09|OFF_HAND
+    - ATTACK_SPEED|-0.09|OFF_HAND
+  talisman_iwaperrr:
+    category: talismans
+    name: '&4&l[★] #fb0000&lТ#fb0700&lа#fb0e00&lл#fb1500&lи#fc1c00&lс#fc2300&lм#fc2a00&lа#fc3100&lн
+      #fc3800&li#fc3f00&lW#fc4600&la#fc4d00&lp#fd5400&le#fd5b00&lR#fd6200&lr#fd6900&lr'
+    material: TOTEM_OF_UNDYING
+    price: 25000
+    lore:
+    - '&5+6 Урон'
+    - '&5+6 Максимальное здоровье'
+    - '&5+8 Броня'
+    - '&5+12 Твёрдость брони'
+    - '&7Пассивный эффект: действует во второй руке.'
+    modifiers:
+    - ATTACK_DAMAGE|6|OFF_HAND
+    - HEALTH_BOOST|6|OFF_HAND
+    - ARMOR|8|OFF_HAND
+    - ARMOR_TOUGHNESS|12|OFF_HAND
+  experience_scroll:
+    category: consumables
+    name: '&eСвиток опыта'
+    material: EXPERIENCE_BOTTLE
+    price: 5000
+    lore:
+    - '&7Даёт  experience при использовании.'
+    ability: experience
+    amount: 250
+    cooldown: 10
+  repair_scroll:
+    category: consumables
+    name: '&bСвиток ремонта'
+    material: PAPER
+    price: 12000
+    lore:
+    - '&7Ремонтирует предмет в основной руке.'
+    ability: repair
+    cooldown: 30
+  crusher_pickaxe:
+    category: gear
+    name: '&6Кирка Крушителя'
+    material: DIAMOND_PICKAXE
+    price: 150000
+    lore:
+    - '&7Добывает область 3×3 по направлению взгляда.'
+    - '&eРаботает при разрушении блоков киркой.'
+    enchants:
+      DIG_SPEED: 5
+      DURABILITY: 3
+  fast_furnace:
+    category: base
+    name: '&aСкоростная печь'
+    material: FURNACE
+    price: 80000
+    lore:
+    - '&7Переплавляет предметы в 2 раза быстрее.'
+    - '&eПоставь печь на базу, чтобы активировать.'
+
+  double_furnace:
+    category: base
+    name: '&6Печь-удвоитель'
+    material: FURNACE
+    price: 140000
+    lore:
+    - '&7Удваивает количество результата переплавки.'
+    - '&eПоставь печь на базу, чтобы активировать.'

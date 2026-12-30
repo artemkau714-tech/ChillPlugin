@@ -1,0 +1,14 @@
+name: ChillSuperShop
+version: 1.3.0
+main: ru.chillmine.chillsupershop.ChillSuperShop
+api-version: 1.16
+softdepend: [Vault]
+commands:
+  shop_super:
+    description: Открыть магазин уникальных предметов ChillMine
+    usage: /shop_super [admin]
+    aliases: [supershop]
+permissions:
+  chillsupershop.admin:
+    description: Управление ChillSuperShop
+    default: op
