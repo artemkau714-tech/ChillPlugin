@@ -7,7 +7,6 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.meta.Damageable;
-import org.bukkit.Tag;
 import org.bukkit.event.*;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -30,7 +29,7 @@ public class AbilityManager implements Listener {
         ItemStack tool = player.getInventory().getItemInMainHand();
         if (!"crusher_pickaxe".equals(plugin.items().id(tool))) return;
         Block center = e.getBlock();
-        if (!Tag.MINEABLE_PICKAXE.isTagged(center.getType())) return;
+        if (!isPickaxeMineable(center.getType())) return;
         String key = player.getUniqueId() + ":" + center.getWorld().getUID() + ":" + center.getX() + ":" + center.getY() + ":" + center.getZ();
         if (!mining.add(key)) return;
         try {
@@ -38,7 +37,7 @@ public class AbilityManager implements Listener {
             int[][] offsets = planeOffsets(face);
             for (int[] offset : offsets) {
                 Block extra = center.getRelative(offset[0], offset[1], offset[2]);
-                if (extra.equals(center) || extra.getType() == Material.AIR || !Tag.MINEABLE_PICKAXE.isTagged(extra.getType())) continue;
+                if (extra.equals(center) || !isPickaxeMineable(extra.getType())) continue;
                 if (extra.getState() instanceof org.bukkit.inventory.InventoryHolder) continue;
                 BlockBreakEvent extraEvent = new BlockBreakEvent(extra, player);
                 Bukkit.getPluginManager().callEvent(extraEvent);
@@ -57,6 +56,19 @@ public class AbilityManager implements Listener {
             if (face == BlockFace.UP || face == BlockFace.DOWN) result.add(new int[]{a, 0, b});
             else if (face == BlockFace.EAST || face == BlockFace.WEST) result.add(new int[]{0, a, b});
             else result.add(new int[]{a, b, 0});
+        }
+
+        private boolean isPickaxeMineable(Material material) {
+            if (!material.isSolid()) return false;
+            String name = material.name();
+            return name.contains("STONE") || name.contains("ORE") || name.contains("BRICK")
+                    || name.contains("QUARTZ") || name.contains("PRISMARINE")
+                    || name.contains("TERRACOTTA") || name.contains("OBSIDIAN")
+                    || name.contains("ANVIL") || name.contains("COAL_BLOCK")
+                    || name.contains("IRON_BLOCK") || name.contains("GOLD_BLOCK")
+                    || name.contains("DIAMOND_BLOCK") || name.contains("EMERALD_BLOCK")
+                    || name.contains("LAPIS_BLOCK") || name.contains("REDSTONE_BLOCK")
+                    || name.contains("COPPER_BLOCK");
         }
         return result.toArray(new int[0][]);
     }
