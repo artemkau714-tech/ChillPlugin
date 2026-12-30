@@ -58,19 +58,20 @@ public class AbilityManager implements Listener {
             else result.add(new int[]{a, b, 0});
         }
 
-        private boolean isPickaxeMineable(Material material) {
-            if (!material.isSolid()) return false;
-            String name = material.name();
-            return name.contains("STONE") || name.contains("ORE") || name.contains("BRICK")
-                    || name.contains("QUARTZ") || name.contains("PRISMARINE")
-                    || name.contains("TERRACOTTA") || name.contains("OBSIDIAN")
-                    || name.contains("ANVIL") || name.contains("COAL_BLOCK")
-                    || name.contains("IRON_BLOCK") || name.contains("GOLD_BLOCK")
-                    || name.contains("DIAMOND_BLOCK") || name.contains("EMERALD_BLOCK")
-                    || name.contains("LAPIS_BLOCK") || name.contains("REDSTONE_BLOCK")
-                    || name.contains("COPPER_BLOCK");
-        }
         return result.toArray(new int[0][]);
+    }
+
+    private boolean isPickaxeMineable(Material material) {
+        if (!material.isSolid()) return false;
+        String name = material.name();
+        return name.contains("STONE") || name.contains("ORE") || name.contains("BRICK")
+                || name.contains("QUARTZ") || name.contains("PRISMARINE")
+                || name.contains("TERRACOTTA") || name.contains("OBSIDIAN")
+                || name.contains("ANVIL") || name.contains("COAL_BLOCK")
+                || name.contains("IRON_BLOCK") || name.contains("GOLD_BLOCK")
+                || name.contains("DIAMOND_BLOCK") || name.contains("EMERALD_BLOCK")
+                || name.contains("LAPIS_BLOCK") || name.contains("REDSTONE_BLOCK")
+                || name.contains("COPPER_BLOCK");
     }
 
     private void damageTool(Player player, ItemStack tool) {
