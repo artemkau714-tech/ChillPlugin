@@ -1,22 +1,31 @@
-# ChillMineBank 0.1.0
+# ChillMineBank 0.2.0
 
-Bank accounts for Purpur/Spigot 1.16.5 and Java 16.
+Bank accounts, a clickable bank GUI, and placeable ATMs for Purpur/Spigot 1.16.5 and Java 16.
 
 ## Requirements
 
-- Vault
-- An economy plugin that provides Vault Economy
+- Vault and an economy plugin that provides Vault Economy.
+- PlayerPoints is optional. Its separate bank account is shown when PlayerPoints is installed.
 
-## Commands
+## Player commands
 
-- `/bank` — open the bank menu.
-- `/bank balance` — show your bank balance.
-- `/bank deposit <amount>` — move money from your wallet to the bank.
-- `/bank withdraw <amount>` — move money from the bank to your wallet.
-- `/bank transfer <player> <amount>` — transfer bank funds to an online player.
+- `/bank` — open the bank GUI; right-click a placed ATM for the same menu.
+- `/bank balance` — show Vault and PlayerPoints bank balances.
+- `/bank deposit <vault|points> <amount>` — deposit wallet currency to its bank account.
+- `/bank withdraw <vault|points> <amount>` — withdraw from that bank account to the wallet.
+- `/bank transfer <vault|points> <player> <amount>` — transfer bank funds to an online player.
 
-Transfers have no fee. Balances are stored in `plugins/ChillMineBank/balances.yml`.
+Vault amounts support two decimal places. PlayerPoints amounts must be whole numbers. Transfers have no fee.
+
+## Admin commands
+
+- `/bankadmin giveatm <player> [amount]` — give marked ATM blocks to an online player.
+- `/bankadmin reload` — reload `config.yml`.
+
+ATM blocks use `ENDER_CHEST` by default and can be changed with `atm.material`. Only admins can break a placed ATM.
+
+Bank balances are stored in `plugins/ChillMineBank/balances.yml`. Existing Vault balances from ChillMineBank 0.1.0 are migrated on load.
 
 ## Build
 
-Run `mvn clean package`; the plugin JAR is written to `target/ChillMineBank-0.1.0.jar`.
+Run `mvn clean package`; the plugin JAR is written to `target/ChillMineBank-0.2.0.jar`.

@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>ru.chillmine</groupId>
   <artifactId>ChillMineBank</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
   <properties>
     <maven.compiler.release>16</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -17,6 +17,10 @@
     <repository>
       <id>jitpack</id>
       <url>https://jitpack.io</url>
+    </repository>
+    <repository>
+      <id>rosewood</id>
+      <url>https://repo.rosewooddev.io/repository/public/</url>
     </repository>
   </repositories>
   <dependencies>
@@ -32,9 +36,15 @@
       <version>1.7</version>
       <scope>provided</scope>
     </dependency>
+    <dependency>
+      <groupId>org.black_ixx</groupId>
+      <artifactId>playerpoints</artifactId>
+      <version>3.2.6</version>
+      <scope>provided</scope>
+    </dependency>
   </dependencies>
   <build>
-    <finalName>ChillMineBank-0.1.0</finalName>
+    <finalName>ChillMineBank-0.2.0</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>

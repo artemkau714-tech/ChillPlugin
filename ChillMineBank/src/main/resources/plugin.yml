@@ -1,16 +1,23 @@
 name: ChillMineBank
-version: 0.1.0
+version: 0.2.0
 main: ru.chillmine.bank.ChillMineBank
 api-version: '1.16'
 author: ChillMine
 description: Player bank accounts with deposits, withdrawals, and transfers.
-softdepend: [Vault]
+softdepend: [Vault, PlayerPoints]
 commands:
   bank:
     description: Open the bank or manage your account
     usage: /bank [balance|deposit|withdraw|transfer]
     aliases: [chillbank]
+  bankadmin:
+    description: Administer ChillMineBank ATMs
+    usage: /bankadmin <giveatm|reload>
+    permission: chillminebank.admin
 permissions:
   chillminebank.use:
     description: Use the bank and transfer money
     default: true
+  chillminebank.admin:
+    description: Give and manage bank ATMs
+    default: op
