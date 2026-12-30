@@ -1,0 +1,9 @@
+name: ChillMineAI
+version: 0.6.0
+main: ru.chillmine.ai.ChillMineAI
+api-version: 1.16
+description: AI kitten companion for ChillMine
+commands:
+  chillai:
+    description: Управление котёнком Мурзиком
+    usage: /chillai <create|toggle|follow|stay|come|mine|talk|remove>

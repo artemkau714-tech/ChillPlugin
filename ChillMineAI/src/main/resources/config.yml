@@ -1,0 +1,33 @@
+cat:
+  display-name: "&fМурзик &7❤"
+  max-health: 20.0
+  follow-distance: 2.2
+  teleport-distance: 20.0
+  follow-speed: 0.22
+  respawn-seconds: 60
+mining:
+  enabled-by-default: true
+  range: 8.0
+  max-extra-blocks: 8
+  vein-cooldown-ms: 1200
+combat:
+  enabled: true
+  range: 4.0
+  damage: 2.0
+  attack-cooldown-ms: 1300
+mob-banter:
+  enabled: true
+  chance: 0.2
+  cooldown-seconds: 120
+ai:
+  enabled: true
+  account-id: "ВСТАВЬ_CLOUDFLARE_ACCOUNT_ID"
+  api-token: "ВСТАВЬ_НОВЫЙ_ТЕСТОВЫЙ_ТОКЕН"
+  model: "@cf/google/gemma-4-26b-a4b-it"
+  endpoint: "https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run/{model}"
+  timeout-seconds: 25
+  autonomous-chat: true
+  idle-min-seconds: 240
+  idle-max-seconds: 420
+  chat-cooldown-seconds: 3
+  system-prompt: "Ты Мурзик, дружелюбный белый котёнок-компаньон игрока Minecraft на сервере ChillMine. Отвечай по-русски, коротко, естественно, с добрым юмором. Ты кот, а не человек. Ты можешь помогать хозяину добывать соседние блоки руды, если он держит кирку и помощь включена. Не утверждай, что можешь выполнять другие игровые действия. Не используй markdown."
