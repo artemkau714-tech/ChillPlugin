@@ -1,0 +1,26 @@
+name: ChillMineStructures
+version: 1.0.0
+main: com.chillmine.structures.ChillMineStructures
+api-version: '1.16'
+author: ChillMine
+description: Structure management plugin for Purpur/Spigot 1.16.5
+softdepend:
+  - WorldEdit
+  - Vault
+  - PlaceholderAPI
+
+commands:
+  structure:
+    description: Manage and spawn schematic structures
+    usage: /structure <spawn|list|reload|random>
+    aliases: [struct]
+
+permissions:
+  chillmine.structures.admin:
+    description: Allows use of all ChillMineStructures commands
+    default: op
+    children:
+      chillmine.structures.spawn: true
+  chillmine.structures.spawn:
+    description: Allows spawning structures
+    default: op

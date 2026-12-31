@@ -1,0 +1,45 @@
+# Radius used by /structure random
+default_radius: 500
+
+# Each entry is independently rolled for every chest.
+# chance is a percentage from 0 to 100.
+loot_tables:
+  - material: DIAMOND
+    min: 1
+    max: 3
+    chance: 20
+  - material: IRON_INGOT
+    min: 3
+    max: 12
+    chance: 65
+  - material: GOLD_INGOT
+    min: 1
+    max: 6
+    chance: 40
+  - material: EMERALD
+    min: 1
+    max: 4
+    chance: 15
+  - material: BREAD
+    min: 2
+    max: 8
+    chance: 55
+  - material: GOLDEN_APPLE
+    min: 1
+    max: 2
+    chance: 8
+
+messages:
+  prefix: '&8[&bChillMineStructures&8] '
+  no-permission: '&cУ тебя нет прав на эту команду.'
+  player-only: '&cЭту команду может выполнить только игрок.'
+  usage-spawn: '&eИспользование: /structure spawn <тип> [x y z]'
+  invalid-coordinates: '&cКоординаты должны быть числами.'
+  not-found: '&cТакая структура не найдена. Используй /structure list.'
+  spawn-success: '&aСтруктура &b%structure% &aсоздана на координатах &f%x% %y% %z%&a.'
+  spawn-failed: '&cНе удалось вставить структуру. Проверь консоль.'
+  list-empty: '&eСхематики не найдены в папке structures.'
+  reload-success: '&aКонфигурация и список структур перезагружены.'
+  random-success: '&aСлучайная структура &b%structure% &aсоздана на &f%x% %y% %z%&a.'
+  random-failed: '&cНе удалось создать случайную структуру.'
+  usage: '&eКоманды: /structure spawn <тип> [x y z], /structure list, /structure random, /structure reload'
