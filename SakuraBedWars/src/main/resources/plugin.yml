@@ -1,0 +1,13 @@
+name: SakuraBedWars
+version: 0.1.0
+main: ru.sqwid.sakurabedwars.SakuraBedWars
+api-version: 1.16
+author: Sqwid
+description: GUI-based multi-arena BedWars for Purpur 1.16.5
+commands:
+  sbw:
+    description: SakuraBedWars main command
+    usage: /sbw
+permissions:
+  sakurabedwars.admin:
+    default: op

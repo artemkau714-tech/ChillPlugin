@@ -1,0 +1,55 @@
+settings:
+  lobby-seconds: 60
+  prestart-teleport-seconds: 15
+  countdown-seconds: 10
+  min-players: 2
+  max-players-per-team: 2
+  generator-interval-ticks: 40
+  generator-drop-height: 1.0
+shop:
+  items:
+    - material: STONE_SWORD
+      category: WEAPONS
+      price-type: IRON_INGOT
+      price: 10
+      amount: 1
+    - material: IRON_SWORD
+      category: WEAPONS
+      price-type: GOLD_INGOT
+      price: 7
+      amount: 1
+    - material: BOW
+      category: WEAPONS
+      price-type: GOLD_INGOT
+      price: 12
+      amount: 1
+    - material: ARROW
+      category: WEAPONS
+      price-type: GOLD_INGOT
+      price: 2
+      amount: 8
+    - material: CHAINMAIL_CHESTPLATE
+      category: ARMOR
+      price-type: IRON_INGOT
+      price: 40
+      amount: 1
+    - material: IRON_CHESTPLATE
+      category: ARMOR
+      price-type: GOLD_INGOT
+      price: 12
+      amount: 1
+    - material: OAK_PLANKS
+      category: BLOCKS
+      price-type: IRON_INGOT
+      price: 4
+      amount: 16
+    - material: STONE
+      category: BLOCKS
+      price-type: IRON_INGOT
+      price: 8
+      amount: 16
+    - material: GOLDEN_APPLE
+      category: FOOD
+      price-type: GOLD_INGOT
+      price: 3
+      amount: 1
