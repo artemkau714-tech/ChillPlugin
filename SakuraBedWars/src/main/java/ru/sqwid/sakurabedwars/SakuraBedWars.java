@@ -19,6 +19,7 @@ import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.util.*;
@@ -99,7 +100,7 @@ public final class SakuraBedWars extends JavaPlugin implements Listener, Command
     private static final class Arena {
         final String name; State state=State.WAITING; Location lobby; final Map<TeamColor,TeamData> teams=new EnumMap<>(TeamColor.class);
         final List<Generator> generators=new ArrayList<>(); final List<Location> shops=new ArrayList<>(); final Set<UUID> players=new HashSet<>();
-        int elapsed=0; BukkitRunnable task; Arena(String n){name=n;}
+        int elapsed=0; BukkitTask task; Arena(String n){name=n;}
         int maxPlayers(){return 16;}
         boolean ready(){if(lobby==null)return false;for(TeamColor c:TeamColor.values()){TeamData t=teams.get(c);if(t==null||t.spawn==null||t.bed==null)return false;}return true;}
     }
@@ -128,7 +129,7 @@ public final class SakuraBedWars extends JavaPlugin implements Listener, Command
     private ItemStack item(Material m,String name,String... lore){ItemStack it=new ItemStack(m);ItemMeta im=it.getItemMeta();im.setDisplayName(name);im.setLore(Arrays.asList(lore));it.setItemMeta(im);return it;}
     private void giveAdmin(Player p){p.getInventory().addItem(item(Material.STICK,ChatColor.LIGHT_PURPLE+"Палочка кроватей","ПКМ по кровати: назначить цвет команды"));p.getInventory().addItem(item(Material.BLAZE_ROD,ChatColor.AQUA+"Палочка спавна","ПКМ по блоку: точка появления команды"));p.getInventory().addItem(item(Material.EMERALD,ChatColor.GREEN+"Создать магазин","ПКМ по блоку: создать NPC-магазин"));p.getInventory().addItem(item(Material.DIAMOND,ChatColor.AQUA+"Генератор ресурсов","ПКМ по блоку: настроить генератор"));}
     private boolean named(ItemStack it,String s){return it!=null&&it.hasItemMeta()&&s.equals(it.getItemMeta().getDisplayName());}
-    private void openAdmin(Player p){Inventory inv=Bukkit.createInventory(null,27,ADMIN_TITLE);inv.setItem(10,item(Material.BED,ChatColor.RED+"Настроить кровати","Выдай палочку кроватей"));inv.setItem(12,item(Material.BLAZE_ROD,ChatColor.AQUA+"Точки появления","Выдай палочку спавна"));inv.setItem(14,item(Material.EMERALD,ChatColor.GREEN+"NPC-магазин","Изумруд в руке + ПКМ по блоку"));inv.setItem(16,item(Material.DIAMOND,ChatColor.AQUA+"Генераторы","Алмаз в руке + ПКМ по блоку"));inv.setItem(22,item(Material.PAPER,ChatColor.YELLOW+"Текущая арена: "+setupArena,"/sbw arena select <имя>"));p.openInventory(inv);}
+    private void openAdmin(Player p){Inventory inv=Bukkit.createInventory(null,27,ADMIN_TITLE);inv.setItem(10,item(Material.RED_BED,ChatColor.RED+"Настроить кровати","Выдай палочку кроватей"));inv.setItem(12,item(Material.BLAZE_ROD,ChatColor.AQUA+"Точки появления","Выдай палочку спавна"));inv.setItem(14,item(Material.EMERALD,ChatColor.GREEN+"NPC-магазин","Изумруд в руке + ПКМ по блоку"));inv.setItem(16,item(Material.DIAMOND,ChatColor.AQUA+"Генераторы","Алмаз в руке + ПКМ по блоку"));inv.setItem(22,item(Material.PAPER,ChatColor.YELLOW+"Текущая арена: "+setupArena,"/sbw arena select <имя>"));p.openInventory(inv);}
     private void openColorMenu(Player p,String mode,Location clicked){Inventory inv=Bukkit.createInventory(null,27,ChatColor.DARK_PURPLE+"Выбери цвет команды");int[] slots={0,1,2,3,4,5,6,7};int i=0;for(TeamColor c:TeamColor.values()){ItemStack it=item(c.wool,c.chat+c.display,"Нажми, чтобы назначить цвет");ItemMeta im=it.getItemMeta();im.setLocalizedName(mode+":"+locString(clicked));it.setItemMeta(im);inv.setItem(slots[i++],it);}p.openInventory(inv);}
 
     @EventHandler public void onInteract(PlayerInteractEvent e){if(e.getAction()!=org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK||e.getClickedBlock()==null)return;Player p=e.getPlayer();ItemStack hand=e.getItem();if(hand==null)return;Block b=e.getClickedBlock();
@@ -164,7 +165,7 @@ public final class SakuraBedWars extends JavaPlugin implements Listener, Command
     private int count(Player p,Material m){int n=0;for(ItemStack it:p.getInventory().getContents())if(it!=null&&it.getType()==m)n+=it.getAmount();return n;}
     private void remove(Player p,Material m,int n){for(int i=0;i<p.getInventory().getSize()&&n>0;i++){ItemStack it=p.getInventory().getItem(i);if(it!=null&&it.getType()==m){int take=Math.min(n,it.getAmount());it.setAmount(it.getAmount()-take);n-=take;if(it.getAmount()==0)p.getInventory().setItem(i,null);}}}
 
-    @EventHandler public void onMove(PlayerMoveEvent e){if(!e.hasChangedPosition())return;String n=playerArena.get(e.getPlayer().getUniqueId());if(n==null)return;Arena a=arenas.get(n);if(a!=null&&a.state==State.PREPARING){Location from=e.getFrom(),to=e.getTo();if(to!=null&&(from.getX()!=to.getX()||from.getZ()!=to.getZ()))e.setTo(new Location(from.getWorld(),from.getX(),to.getY(),from.getZ(),to.getYaw(),to.getPitch()));}}
+    @EventHandler public void onMove(PlayerMoveEvent e){Location from=e.getFrom(),to=e.getTo();if(to==null||(from.getX()==to.getX()&&from.getY()==to.getY()&&from.getZ()==to.getZ()))return;String n=playerArena.get(e.getPlayer().getUniqueId());if(n==null)return;Arena a=arenas.get(n);if(a!=null&&a.state==State.PREPARING&&(from.getX()!=to.getX()||from.getZ()!=to.getZ()))e.setTo(new Location(from.getWorld(),from.getX(),to.getY(),from.getZ(),to.getYaw(),to.getPitch()));}
     @EventHandler public void onDamage(EntityDamageEvent e){if(e.getEntity() instanceof Player){Arena a=arenaOf((Player)e.getEntity());if(a!=null&&a.state!=State.RUNNING)e.setCancelled(true);}}
     @EventHandler public void onBlockBreak(BlockBreakEvent e){Player p=e.getPlayer();Arena a=arenaOf(p);if(a==null)return;if(a.state!=State.RUNNING){e.setCancelled(true);return;}for(TeamData t:a.teams.values())if(t.bed!=null&&sameBlock(t.bed,e.getBlock().getLocation())){TeamColor own=playerTeam.get(p.getUniqueId());if(own==t.color){e.setCancelled(true);p.sendMessage(PREFIX+"Нельзя ломать свою кровать.");return;}t.bedAlive=false;broadcast(a,p.getName()+" сломал кровать команды "+t.color.display+"!");return;}}
     @EventHandler public void onPlace(BlockPlaceEvent e){Arena a=arenaOf(e.getPlayer());if(a!=null&&a.state!=State.RUNNING)e.setCancelled(true);}
