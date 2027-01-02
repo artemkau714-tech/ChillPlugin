@@ -25,6 +25,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 
 import java.io.File;
@@ -236,7 +237,7 @@ public final class SakuraBedWars extends JavaPlugin implements Listener, Command
         final String name; State state=State.WAITING; Location lobby, pos1, pos2; final Map<TeamColor,TeamData> teams=new EnumMap<>(TeamColor.class);
         final List<Generator> generators=new ArrayList<>(); final List<Location> shops=new ArrayList<>(); final Set<UUID> players=new HashSet<>();
         final List<BlockState> snapshot=new ArrayList<>();
-        int elapsed=0; BukkitRunnable task; final Set<UUID> eliminated=new HashSet<>(); Arena(String n){name=n;}
+        int elapsed=0; BukkitTask task; final Set<UUID> eliminated=new HashSet<>(); Arena(String n){name=n;}
         int maxPlayers(){return 16;}
         boolean ready(){if(lobby==null||pos1==null||pos2==null||pos1.getWorld()==null||!pos1.getWorld().equals(pos2.getWorld()))return false;for(TeamColor c:TeamColor.values()){TeamData t=teams.get(c);if(t==null||t.spawn==null||t.bed==null)return false;}return true;}
     }
