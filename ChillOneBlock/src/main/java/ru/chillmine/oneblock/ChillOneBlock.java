@@ -212,7 +212,7 @@ public final class ChillOneBlock extends JavaPlugin implements Listener, Command
             {Material.STONE,Material.ANDESITE,Material.DIORITE,Material.GRANITE,Material.COAL_ORE,Material.IRON_ORE,Material.GOLD_ORE,Material.REDSTONE_ORE,Material.LAPIS_ORE,Material.GRAVEL,Material.CLAY},
             {Material.OAK_LOG,Material.BIRCH_LOG,Material.SPRUCE_LOG,Material.JUNGLE_LOG,Material.OAK_LEAVES,Material.VINE,Material.MOSSY_COBBLESTONE,Material.BROWN_MUSHROOM,Material.RED_MUSHROOM},
             {Material.SNOW_BLOCK,Material.ICE,Material.PACKED_ICE,Material.BLUE_ICE,Material.SPRUCE_LOG,Material.SNOW},
-            {Material.PRISMARINE,Material.PRISMARINE_BRICKS,Material.DARK_PRISMARINE,Material.CORAL_BLOCK,Material.SEA_LANTERN,Material.SPONGE,Material.KELP_BLOCK,Material.TUBE_CORAL_BLOCK},
+            {Material.PRISMARINE,Material.PRISMARINE_BRICKS,Material.DARK_PRISMARINE,Material.TUBE_CORAL_BLOCK,Material.SEA_LANTERN,Material.SPONGE,Material.KELP,Material.TUBE_CORAL_BLOCK},
             {Material.SAND,Material.RED_SAND,Material.SANDSTONE,Material.RED_SANDSTONE,Material.CACTUS,Material.TERRACOTTA,Material.GOLD_ORE},
             {Material.JUNGLE_LOG,Material.BAMBOO,Material.MELON,Material.COCOA,Material.VINE,Material.JUNGLE_LEAVES,Material.PODZOL},
             {Material.NETHERRACK,Material.SOUL_SAND,Material.BASALT,Material.NETHER_QUARTZ_ORE,Material.GLOWSTONE,Material.MAGMA_BLOCK,Material.NETHER_BRICKS},
