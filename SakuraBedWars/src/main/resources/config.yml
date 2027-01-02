@@ -6,49 +6,186 @@ settings:
   max-players-per-team: 2
   generator-interval-ticks: 40
   generator-drop-height: 1.0
+  endgame-seconds: 10
+  max-reset-blocks: 100000
+team-upgrades:
+  sharpness-cost: 4
+  protection-costs: [2, 4, 8]
+  haste-costs: [2, 4]
 shop:
   items:
+    # Weapons
     - material: STONE_SWORD
+      name: Каменный меч
       category: WEAPONS
       price-type: IRON_INGOT
       price: 10
       amount: 1
     - material: IRON_SWORD
+      name: Железный меч
       category: WEAPONS
       price-type: GOLD_INGOT
       price: 7
       amount: 1
-    - material: BOW
+    - material: DIAMOND_SWORD
+      name: Алмазный меч
       category: WEAPONS
-      price-type: GOLD_INGOT
-      price: 12
+      price-type: EMERALD
+      price: 4
       amount: 1
-    - material: ARROW
-      category: WEAPONS
-      price-type: GOLD_INGOT
-      price: 2
-      amount: 8
+    # Armor
     - material: CHAINMAIL_CHESTPLATE
+      name: Кольчужный нагрудник
       category: ARMOR
+      slot: CHESTPLATE
       price-type: IRON_INGOT
       price: 40
       amount: 1
     - material: IRON_CHESTPLATE
+      name: Железный нагрудник
       category: ARMOR
+      slot: CHESTPLATE
       price-type: GOLD_INGOT
       price: 12
       amount: 1
+    - material: DIAMOND_CHESTPLATE
+      name: Алмазный нагрудник
+      category: ARMOR
+      slot: CHESTPLATE
+      price-type: EMERALD
+      price: 6
+      amount: 1
+    # Blocks
     - material: OAK_PLANKS
+      name: Дубовые доски
       category: BLOCKS
       price-type: IRON_INGOT
       price: 4
       amount: 16
-    - material: STONE
+    - material: TERRACOTTA
+      name: Терракота
       category: BLOCKS
       price-type: IRON_INGOT
-      price: 8
+      price: 12
       amount: 16
+    - material: END_STONE
+      name: Эндерняк
+      category: BLOCKS
+      price-type: IRON_INGOT
+      price: 24
+      amount: 12
+    - material: GLASS
+      name: Стекло
+      category: BLOCKS
+      price-type: IRON_INGOT
+      price: 12
+      amount: 4
+    - material: LADDER
+      name: Лестницы
+      category: BLOCKS
+      price-type: IRON_INGOT
+      price: 4
+      amount: 8
+    - material: OBSIDIAN
+      name: Обсидиан
+      category: BLOCKS
+      price-type: EMERALD
+      price: 4
+      amount: 4
+    # Tools
+    - material: WOODEN_PICKAXE
+      name: Деревянная кирка
+      category: TOOLS
+      price-type: IRON_INGOT
+      price: 10
+      amount: 1
+    - material: STONE_PICKAXE
+      name: Каменная кирка
+      category: TOOLS
+      price-type: IRON_INGOT
+      price: 20
+      amount: 1
+    - material: IRON_PICKAXE
+      name: Железная кирка
+      category: TOOLS
+      price-type: GOLD_INGOT
+      price: 6
+      amount: 1
+    - material: SHEARS
+      name: Ножницы
+      category: TOOLS
+      price-type: IRON_INGOT
+      price: 20
+      amount: 1
+    # Ranged
+    - material: BOW
+      name: Лук
+      category: RANGED
+      price-type: GOLD_INGOT
+      price: 12
+      amount: 1
+    - material: ARROW
+      name: Стрелы
+      category: RANGED
+      price-type: GOLD_INGOT
+      price: 2
+      amount: 8
+    # Potions
+    - material: POTION
+      name: Скорость
+      category: POTIONS
+      potion-type: SPEED
+      price-type: EMERALD
+      price: 1
+      amount: 1
+    - material: POTION
+      name: Прыгучесть
+      category: POTIONS
+      potion-type: JUMP
+      price-type: EMERALD
+      price: 1
+      amount: 1
+    - material: POTION
+      name: Невидимость
+      category: POTIONS
+      potion-type: INVISIBILITY
+      price-type: EMERALD
+      price: 2
+      amount: 1
+    # Utility
+    - material: TNT
+      name: Динамит
+      category: UTILITY
+      price-type: GOLD_INGOT
+      price: 4
+      amount: 1
+    - material: FIRE_CHARGE
+      name: Огненный заряд
+      category: UTILITY
+      price-type: IRON_INGOT
+      price: 40
+      amount: 1
+    - material: ENDER_PEARL
+      name: Эндер-жемчуг
+      category: UTILITY
+      price-type: EMERALD
+      price: 4
+      amount: 1
+    - material: WATER_BUCKET
+      name: Ведро воды
+      category: UTILITY
+      price-type: GOLD_INGOT
+      price: 3
+      amount: 1
+    - material: SPONGE
+      name: Губка
+      category: UTILITY
+      price-type: GOLD_INGOT
+      price: 3
+      amount: 4
+    # Food
     - material: GOLDEN_APPLE
+      name: Золотое яблоко
       category: FOOD
       price-type: GOLD_INGOT
       price: 3

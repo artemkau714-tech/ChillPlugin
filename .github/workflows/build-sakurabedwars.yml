@@ -19,5 +19,5 @@ jobs:
         run: gradle -p SakuraBedWars clean build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: SakuraBedWars-0.1.0
-          path: SakuraBedWars/build/libs/SakuraBedWars-0.1.0.jar
+          name: SakuraBedWars-0.3.0
+          path: SakuraBedWars/build/libs/SakuraBedWars-0.3.0.jar
