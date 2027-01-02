@@ -1,0 +1,19 @@
+settings:
+  world-prefix: "cob_"
+  island-y: 100
+  island-radius: 4
+  blocks-per-phase: 100
+  event-chance-percent: 7
+  chest-event-chance-percent: 35
+  mob-event-chance-percent: 35
+  rare-reward-chance-percent: 4
+  request-timeout-seconds: 30
+  max-active-worlds: 8
+  cleanup-worlds-on-startup: true
+spawn:
+  world: "world"
+  x: 0.5
+  y: 80.0
+  z: 0.5
+messages:
+  prefix: "&8[&dChillOneBlock&8] &r"

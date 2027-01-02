@@ -1,0 +1,12 @@
+name: ChillOneBlock
+version: 1.0.0
+main: ru.chillmine.oneblock.ChillOneBlock
+api-version: 1.16
+author: ChillMine
+commands:
+  ob:
+    description: ChillOneBlock main command
+    usage: /ob
+permissions:
+  chilloneblock.admin:
+    default: op
