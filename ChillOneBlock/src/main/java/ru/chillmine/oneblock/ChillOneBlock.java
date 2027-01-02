@@ -21,6 +21,7 @@ import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
 public final class ChillOneBlock extends JavaPlugin implements Listener, CommandExecutor {
+    private static final String WORLD_MARKER = ".chilloneblock-session";
     private final Map<UUID, Session> sessions = new HashMap<>();
     private final Map<UUID, Session> byPlayer = new HashMap<>();
     private final Map<UUID, UUID> invitations = new HashMap<>();
@@ -55,7 +56,8 @@ public final class ChillOneBlock extends JavaPlugin implements Listener, Command
         File[] dirs = root.listFiles();
         if (dirs == null) return;
         for (File dir : dirs) {
-            if (dir.isDirectory() && dir.getName().startsWith(prefix)) {
+            if (dir.isDirectory() && dir.getName().startsWith(prefix)
+                    && new File(dir, WORLD_MARKER).isFile()) {
                 World w = Bukkit.getWorld(dir.getName());
                 if (w != null) Bukkit.unloadWorld(w, false);
                 deleteTree(dir);
@@ -158,6 +160,17 @@ public final class ChillOneBlock extends JavaPlugin implements Listener, Command
         wc.generator(new VoidGenerator());
         World world = wc.createWorld();
         if (world == null) { msg(owner, "&cНе удалось создать мир. Проверь консоль сервера."); return; }
+        try {
+            if (!new File(world.getWorldFolder(), WORLD_MARKER).createNewFile()) {
+                throw new java.io.IOException("Marker file already exists");
+            }
+        } catch (java.io.IOException exception) {
+            getLogger().severe("Не удалось пометить временный мир " + name + ": " + exception.getMessage());
+            Bukkit.unloadWorld(world, false);
+            deleteTree(world.getWorldFolder());
+            msg(owner, "&cНе удалось подготовить временный мир. Проверь консоль сервера.");
+            return;
+        }
         world.setAutoSave(false);
         world.setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
         world.setGameRule(GameRule.DO_WEATHER_CYCLE, false);
